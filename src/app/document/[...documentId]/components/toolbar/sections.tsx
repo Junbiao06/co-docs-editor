@@ -1,0 +1,120 @@
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useEditorStore } from "@/stores/editor-store";
+import {
+  BoldIcon,
+  ItalicIcon,
+  MessageSquarePlusIcon,
+  PrinterIcon,
+  Redo2Icon,
+  RemoveFormattingIcon,
+  SpellCheckIcon,
+  UnderlineIcon,
+  Undo2Icon,
+  type LucideIcon,
+} from "lucide-react";
+
+export interface ToolbarButtonProps {
+  onClick?: () => void;
+  isActive?: boolean;
+  icon: LucideIcon;
+  className?: string;
+}
+
+export interface SectionProps extends ToolbarButtonProps {
+  label: string;
+}
+
+export const ToolbarButton = ({
+  onClick,
+  isActive,
+  icon: Icon,
+  className,
+}: ToolbarButtonProps) => {
+  return (
+    <Button
+      variant="outline"
+      size="icon"
+      onClick={onClick}
+      className={cn(
+        "h-8 min-w-7 flex items-center justify-center rounded-lg cursor-pointer",
+        isActive && "bg-primary text-primary-foreground hover:bg-primary/80",
+        className,
+      )}
+    >
+      <Icon className="size-4" />
+    </Button>
+  );
+};
+
+export const useToolbarSections = (): SectionProps[][] => {
+  const { editor } = useEditorStore();
+
+  return [
+    [
+      {
+        label: "Undo",
+        icon: Undo2Icon,
+        onClick: () => editor?.chain().focus().undo().run(),
+      },
+      {
+        label: "Redo",
+        icon: Redo2Icon,
+        onClick: () => editor?.chain().focus().redo().run(),
+      },
+      {
+        label: "print",
+        icon: PrinterIcon,
+        onClick: () => window.print(),
+      },
+      {
+        // TODO: Implement spell check functionality
+        label: "Spell Check",
+        icon: SpellCheckIcon,
+        // onClick: () => {
+        //   const current = editor?.view.dom.getAttribute("spellcheck");
+        //   editor?.view.dom.setAttribute(
+        //     "spellcheck",
+        //     current === "false" ? "true" : "false",
+        //   );
+        // },
+        className: "disabled cursor-not-allowed",
+      },
+    ],
+    [
+      {
+        label: "Bold",
+        icon: BoldIcon,
+        onClick: () => editor?.chain().focus().toggleBold().run(),
+        isActive: editor?.isActive("bold"),
+      },
+      {
+        label: "Italic",
+        icon: ItalicIcon,
+        onClick: () => editor?.chain().focus().toggleItalic().run(),
+        isActive: editor?.isActive("italic"),
+      },
+      {
+        label: "Underline",
+        icon: UnderlineIcon,
+        onClick: () => editor?.chain().focus().toggleUnderline().run(),
+        isActive: editor?.isActive("underline"),
+      },
+    ],
+    [
+      {
+        // TODO: Implement comment functionality
+        label: "Comment",
+        icon: MessageSquarePlusIcon,
+        onClick: () => console.log("TODO:COMMENT"),
+        isActive: false,
+      },
+      {
+        label: "Remove Formatting",
+        icon: RemoveFormattingIcon,
+        onClick: () =>
+          editor?.chain().focus().clearNodes().unsetAllMarks().run(),
+      },
+    ],
+  ];
+};

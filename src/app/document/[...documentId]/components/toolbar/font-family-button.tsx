@@ -1,0 +1,46 @@
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import { useEditorStore } from "@/stores/editor-store";
+import { ChevronDownIcon } from "lucide-react";
+import { FONT_FAMILIES } from "./constants";
+
+export const FontFamilyButton = () => {
+  const { editor } = useEditorStore();
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button variant={"outline"} className={"flex justify-between w-32"}>
+            <span className="truncate">
+              {editor?.getAttributes("textStyle")?.fontFamily || "Outfit"}
+            </span>
+            <ChevronDownIcon className="ml-2 size-4 shrink-0" />
+          </Button>
+        }
+      />
+      <DropdownMenuContent className={"flex flex-col gap-y-1 px-1 py-2"}>
+        {FONT_FAMILIES.map(({ label, value }) => (
+          <DropdownMenuItem
+            key={value}
+            className={cn(
+              "flex items-center py-2",
+              editor?.getAttributes("textStyle")?.fontFamily === value &&
+                "bg-primary text-primary-foreground hover:bg-primary/80",
+            )}
+            style={{ fontFamily: value }}
+            onClick={() => editor?.chain().focus().setFontFamily(value).run()}
+          >
+            {label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
