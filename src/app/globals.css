@@ -123,6 +123,8 @@
   --color-paper-border: var(--paper-border);
   --color-paper: var(--paper);
   --color-toolbar-background: var(--toolbar-background);
+  --color-ruler-marker: var(--ruler-marker);
+  --color-navbar-background: var(--navbar-background);
 }
 
 :root {
@@ -130,6 +132,8 @@
   --paper-border: oklch(0.8297 0 0);
   --paper: #ffffff;
   --toolbar-background: oklch(0.97 0 0);
+  --ruler-marker: oklch(48.682% 0.23491 263.53);
+  --navbar-background: oklch(0.97 0 0);
 }
 
 .dark {
@@ -137,6 +141,8 @@
   --paper-border: oklch(0.5297 0 0);
   --paper: oklch(0.33 0 0);
   --toolbar-background: oklch(0.33 0 0);
+  --ruler-marker: oklch(80.9% 0.105 251.813);
+  --navbar-background: oklch(0.33 0 0);
 }
 
 @layer base {
@@ -149,6 +155,21 @@
   html {
     @apply font-outfit;
   }
+}
+
+/* Chrome / Edge / Safari */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: none;
+}
+
+/* IE / old Edge */
+* {
+  -ms-overflow-style: none;
 }
 
 .tiptap {

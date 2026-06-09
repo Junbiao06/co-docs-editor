@@ -51,7 +51,7 @@ export const HighlightColorButton = () => {
       <DropdownMenuTrigger
         render={
           <Button variant={"outline"} size="icon">
-            <HighlighterIcon className="size-4" style={{ color: value }} />
+            <HighlighterIcon className="size-4" style={{ fill: value }} />
           </Button>
         }
       />

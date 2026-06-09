@@ -1,11 +1,19 @@
 import Editor from "./components/editor";
+import Navbar from "./components/navbar";
+import Ruler from "./components/ruler";
 import Toolbar from "./components/toolbar";
 
 const DocumentIdPage = () => {
   return (
     <div className="">
-      <Toolbar />
-      <Editor />
+      <div className="flex flex-col fixed top-0 left-0 w-full z-10 gap-y-2">
+        <Navbar />
+        <Toolbar />
+      </div>
+      <div className="mt-36">
+        <Ruler />
+        <Editor />
+      </div>
     </div>
   );
 };
