@@ -1,3 +1,6 @@
+import { ImageIcon, SearchIcon, UploadIcon } from "lucide-react";
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,8 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useEditorStore } from "@/stores/editor-store";
-import { ImageIcon, SearchIcon, UploadIcon } from "lucide-react";
-import { useState } from "react";
 
 export const ImageButton = () => {
   const { editor } = useEditorStore();
@@ -106,3 +107,4 @@ export const ImageButton = () => {
     </DropdownMenu>
   );
 };
+

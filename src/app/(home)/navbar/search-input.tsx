@@ -1,7 +1,9 @@
 "use client";
-import { Input } from "@/components/ui/input";
+
 import { SearchIcon, XIcon } from "lucide-react";
 import { useRef, useState } from "react";
+
+import { Input } from "@/components/ui/input";
 import { useSearchParam } from "@/hooks/use-search-param";
 
 const SearchInput = () => {
@@ -57,3 +59,4 @@ const SearchInput = () => {
 };
 
 export default SearchInput;
+

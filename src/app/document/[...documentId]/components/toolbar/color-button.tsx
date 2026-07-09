@@ -1,3 +1,6 @@
+import { HighlighterIcon } from "lucide-react";
+import { type ColorResult, SketchPicker } from "react-color";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -5,8 +8,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useEditorStore } from "@/stores/editor-store";
-import { HighlighterIcon } from "lucide-react";
-import { SketchPicker, type ColorResult } from "react-color";
 
 export const TextColorButton = () => {
   const { editor } = useEditorStore();
@@ -61,3 +62,4 @@ export const HighlightColorButton = () => {
     </DropdownMenu>
   );
 };
+

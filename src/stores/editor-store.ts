@@ -1,5 +1,5 @@
-import { create } from "zustand";
 import { type Editor } from "@tiptap/react";
+import { create } from "zustand";
 
 interface EditorProps {
   editor: Editor | null;
@@ -10,3 +10,4 @@ export const useEditorStore = create<EditorProps>((set) => ({
   editor: null,
   setEditor: (editor) => set({ editor }),
 }));
+

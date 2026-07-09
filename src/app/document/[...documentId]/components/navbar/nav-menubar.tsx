@@ -1,7 +1,32 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import {
+  BoldIcon,
+  Columns3Icon,
+  Columns4Icon,
+  FileJsonIcon,
+  FilePenIcon,
+  FilePlusIcon,
+  FileTextIcon,
+  FileTypeCorner,
+  GlobeIcon,
+  Grid2X2Icon,
+  ItalicIcon,
+  Printer,
+  Redo2Icon,
+  RemoveFormattingIcon,
+  Rows3Icon,
+  Save,
+  StrikethroughIcon,
+  TableIcon,
+  Trash2Icon,
+  TypeIcon,
+  UnderlineIcon,
+  Undo2Icon,
+} from "lucide-react";
 import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
 import {
   Menubar,
   MenubarContent,
@@ -15,30 +40,6 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar";
 import { useEditorStore } from "@/stores/editor-store";
-import {
-  BoldIcon,
-  Columns3Icon,
-  FileJsonIcon,
-  GlobeIcon,
-  Grid2X2Icon,
-  ItalicIcon,
-  Save,
-  FileTextIcon,
-  FileTypeCorner,
-  FilePenIcon,
-  Trash2Icon,
-  FilePlusIcon,
-  Printer,
-  Redo2Icon,
-  RemoveFormattingIcon,
-  Rows3Icon,
-  StrikethroughIcon,
-  TableIcon,
-  TypeIcon,
-  UnderlineIcon,
-  Undo2Icon,
-  Columns4Icon,
-} from "lucide-react";
 
 const NavMenubar = () => {
   const { editor } = useEditorStore();
@@ -291,3 +292,4 @@ const NavMenubar = () => {
 };
 
 export default NavMenubar;
+

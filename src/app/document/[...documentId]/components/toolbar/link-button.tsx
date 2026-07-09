@@ -1,3 +1,6 @@
+import { Link2Icon } from "lucide-react";
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -6,8 +9,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useEditorStore } from "@/stores/editor-store";
-import { Link2Icon } from "lucide-react";
-import { useState } from "react";
 
 export const LinkButton = () => {
   const { editor } = useEditorStore();
@@ -46,3 +47,4 @@ export const LinkButton = () => {
     </DropdownMenu>
   );
 };
+

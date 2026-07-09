@@ -1,5 +1,7 @@
 "use client";
+
 import { useRef, useState } from "react";
+
 import { Marker } from "./ruler/index";
 
 const markers = Array.from({ length: 83 }, (_, index) => index);
@@ -116,3 +118,4 @@ const Ruler = () => {
 };
 
 export default Ruler;
+

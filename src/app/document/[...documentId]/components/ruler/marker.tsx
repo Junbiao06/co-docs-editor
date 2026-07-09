@@ -1,6 +1,8 @@
 "use client";
-import { cn } from "@/lib/utils";
+
 import { Triangle } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 
 interface MarkerProps {
   position: number;
@@ -34,3 +36,4 @@ export const Marker = ({
     </div>
   );
 };
+

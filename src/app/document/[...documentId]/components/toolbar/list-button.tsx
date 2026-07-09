@@ -1,3 +1,5 @@
+import { ListIcon, ListOrderedIcon, ListTodoIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,7 +9,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/stores/editor-store";
-import { ListIcon, ListOrderedIcon, ListTodoIcon } from "lucide-react";
 
 const useList = () => {
   const { editor } = useEditorStore();
@@ -71,3 +72,4 @@ export const ListButton = () => {
     </DropdownMenu>
   );
 };
+

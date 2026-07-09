@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { variables as font_variables } from "@/lib/font";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+
+import { ConvexClientProvider } from "@/components/convex-client-provider";
+import { ThemeProvider } from "@/components/theme-provider";
+import { variables as font_variables } from "@/lib/font";
+
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -23,9 +26,12 @@ export default function RootLayout({
       <head />
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <NuqsAdapter>{children}</NuqsAdapter>
+          <NuqsAdapter>
+            <ConvexClientProvider>{children}</ConvexClientProvider>
+          </NuqsAdapter>
         </ThemeProvider>
       </body>
     </html>
   );
 }
+

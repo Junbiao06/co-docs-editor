@@ -1,3 +1,5 @@
+import { AlignLeftIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/stores/editor-store";
-import { AlignLeftIcon } from "lucide-react";
+
 import { ALIGNMENTS } from "./constants";
 
 export const AlignButton = () => {
@@ -46,3 +48,4 @@ export const AlignButton = () => {
     </DropdownMenu>
   );
 };
+

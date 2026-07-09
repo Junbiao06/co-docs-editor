@@ -1,3 +1,5 @@
+import { ListCollapseIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/stores/editor-store";
-import { AlignLeftIcon, ListCollapseIcon } from "lucide-react";
+
 import { LINE_HEIGHTS } from "./constants";
 
 export const LineHeightButton = () => {

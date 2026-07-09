@@ -54,3 +54,4 @@ export function Logo({ className, ...props }: ComponentProps<"svg">) {
     </svg>
   );
 }
+

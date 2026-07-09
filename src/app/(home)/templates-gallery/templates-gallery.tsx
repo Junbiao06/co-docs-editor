@@ -1,4 +1,5 @@
 "use client";
+
 import {
   Carousel,
   CarouselContent,
@@ -50,3 +51,4 @@ const TemplatesGallery = () => {
 };
 
 export default TemplatesGallery;
+

@@ -1,8 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { useEditorStore } from "@/stores/editor-store";
 import { MinusIcon, Plus } from "lucide-react";
 import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useEditorStore } from "@/stores/editor-store";
 
 const MIN_FONT_SIZE = 1;
 const MAX_FONT_SIZE = 99;
@@ -87,3 +88,4 @@ export const FontSizeButton = () => {
     </Button>
   );
 };
+

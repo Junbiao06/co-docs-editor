@@ -1,5 +1,8 @@
-import { Logo } from "@/components/logo";
 import Link from "next/link";
+import { Suspense } from "react";
+
+import { Logo } from "@/components/logo";
+
 import SearchInput from "./search-input";
 
 const Navbar = () => {
@@ -11,7 +14,9 @@ const Navbar = () => {
           <h3 className="ml-4 text-xl font-bold font-playwrite">Docs</h3>
         </Link>
 
-        <SearchInput />
+        <Suspense fallback={<div className="h-12 flex-1" />}>
+          <SearchInput />
+        </Suspense>
         <div className="w-14" />
       </nav>
     </div>
@@ -19,3 +24,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

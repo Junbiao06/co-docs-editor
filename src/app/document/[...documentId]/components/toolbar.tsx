@@ -5,17 +5,17 @@ import { Separator } from "@/components/ui/separator";
 
 import {
   AlignButton,
-  HighlightColorButton,
-  TextColorButton,
   FontFamilyButton,
+  FontSizeButton,
   HeadingLevelButton,
+  HighlightColorButton,
   ImageButton,
+  LineHeightButton,
   LinkButton,
   ListButton,
+  TextColorButton,
   ToolbarButton,
   useToolbarSections,
-  FontSizeButton,
-  LineHeightButton,
 } from "./toolbar/index";
 
 const Toolbar = () => {
@@ -54,3 +54,4 @@ const Toolbar = () => {
 };
 
 export default Toolbar;
+

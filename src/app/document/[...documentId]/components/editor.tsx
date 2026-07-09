@@ -1,22 +1,23 @@
 "use client";
 
+import Highlight from "@tiptap/extension-highlight";
+import Image from "@tiptap/extension-image";
+import Link from "@tiptap/extension-link";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { TableKit } from "@tiptap/extension-table";
-import { useEditor, EditorContent } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import Image from "@tiptap/extension-image";
-import { useEditorStore } from "@/stores/editor-store";
-import Underline from "@tiptap/extension-underline";
+import TextAlign from "@tiptap/extension-text-align";
 import {
-  TextStyle,
-  FontFamily,
   Color,
+  FontFamily,
   FontSize,
   LineHeight,
+  TextStyle,
 } from "@tiptap/extension-text-style";
-import Highlight from "@tiptap/extension-highlight";
-import Link from "@tiptap/extension-link";
-import TextAlign from "@tiptap/extension-text-align";
+import Underline from "@tiptap/extension-underline";
+import { EditorContent, useEditor } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+
+import { useEditorStore } from "@/stores/editor-store";
 
 const Editor = () => {
   const { setEditor } = useEditorStore();
@@ -187,3 +188,4 @@ const Editor = () => {
 };
 
 export default Editor;
+

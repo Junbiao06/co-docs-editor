@@ -1,9 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { useEditorStore } from "@/stores/editor-store";
 import {
   BoldIcon,
   ItalicIcon,
+  type LucideIcon,
   MessageSquarePlusIcon,
   PrinterIcon,
   Redo2Icon,
@@ -11,8 +9,11 @@ import {
   SpellCheckIcon,
   UnderlineIcon,
   Undo2Icon,
-  type LucideIcon,
 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useEditorStore } from "@/stores/editor-store";
 
 export interface ToolbarButtonProps {
   onClick?: () => void;
@@ -118,3 +119,4 @@ export const useToolbarSections = (): SectionProps[][] => {
     ],
   ];
 };
+

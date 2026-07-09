@@ -1,5 +1,7 @@
 import Link from "next/link";
+
 import { Logo } from "@/components/logo";
+
 import DocumentInput from "./navbar/document-input";
 import NavMenubar from "./navbar/nav-menubar";
 
@@ -20,3 +22,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

@@ -1,3 +1,5 @@
+import { ChevronDownIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/stores/editor-store";
-import { ChevronDownIcon } from "lucide-react";
+
 import { FONT_FAMILIES } from "./constants";
 
 export const FontFamilyButton = () => {
@@ -44,3 +46,4 @@ export const FontFamilyButton = () => {
     </DropdownMenu>
   );
 };
+
