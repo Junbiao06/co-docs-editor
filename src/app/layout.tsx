@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
-import { ConvexClientProvider } from "@/components/convex-client-provider";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ClerkClientProvider } from "@/providers/clerk-provider";
+import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { variables as font_variables } from "@/lib/font";
+import { ThemeProvider } from "@/providers/theme-provider";
 
 import "./globals.css";
 
@@ -25,13 +26,14 @@ export default function RootLayout({
     >
       <head />
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <NuqsAdapter>
-            <ConvexClientProvider>{children}</ConvexClientProvider>
-          </NuqsAdapter>
-        </ThemeProvider>
+        <ClerkClientProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <NuqsAdapter>
+              <ConvexClientProvider>{children}</ConvexClientProvider>
+            </NuqsAdapter>
+          </ThemeProvider>
+        </ClerkClientProvider>
       </body>
     </html>
   );
 }
-

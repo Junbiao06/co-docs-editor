@@ -21,7 +21,7 @@ const TemplatesGallery = () => {
             {TEMPLATES.map((template) => (
               <CarouselItem
                 key={template.id}
-                className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 2xl:basis-1/6 pl-4"
+                className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 2xl:basis-1/7 pl-4"
               >
                 <div className="flex flex-col gap-2">
                   <button
@@ -51,4 +51,3 @@ const TemplatesGallery = () => {
 };
 
 export default TemplatesGallery;
-

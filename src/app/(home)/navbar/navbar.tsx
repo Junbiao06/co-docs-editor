@@ -3,6 +3,10 @@ import { Suspense } from "react";
 
 import { Logo } from "@/components/logo";
 
+import {
+  ClerkAuthControls,
+  ClerkAuthControlsFallback,
+} from "./clerk-auth-controls";
 import SearchInput from "./search-input";
 
 const Navbar = () => {
@@ -17,11 +21,12 @@ const Navbar = () => {
         <Suspense fallback={<div className="h-12 flex-1" />}>
           <SearchInput />
         </Suspense>
-        <div className="w-14" />
+        <Suspense fallback={<ClerkAuthControlsFallback />}>
+          <ClerkAuthControls />
+        </Suspense>
       </nav>
     </div>
   );
 };
 
 export default Navbar;
-
