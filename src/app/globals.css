@@ -119,6 +119,7 @@
 
 @theme inline {
   --font-outfit: var(--font-outfit);
+  --font-playwrite: var(--font-playwrite-nz-basic);
   --color-background: var(--background);
   --color-paper-border: var(--paper-border);
   --color-paper: var(--paper);

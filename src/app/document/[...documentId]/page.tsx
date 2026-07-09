@@ -10,7 +10,7 @@ const DocumentIdPage = () => {
         <Navbar />
         <Toolbar />
       </div>
-      <div className="mt-36">
+      <div className="mt-36 print:mt-0">
         <Ruler />
         <Editor />
       </div>

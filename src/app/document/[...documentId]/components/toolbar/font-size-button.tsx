@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/stores/editor-store";
-import { ChevronDownIcon, MinusIcon, Plus } from "lucide-react";
-import { FONT_FAMILIES } from "./constants";
+import { MinusIcon, Plus } from "lucide-react";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+
+const MIN_FONT_SIZE = 1;
+const MAX_FONT_SIZE = 99;
 
 export const FontSizeButton = () => {
   const { editor } = useEditorStore();
@@ -16,12 +17,19 @@ export const FontSizeButton = () => {
   const [value, setValue] = useState(currentFontSize);
 
   const updateFontSize = (size: string) => {
-    const num = parseInt(size);
-    if (!isNaN(num)) {
-      editor?.chain().focus().setFontSize(`${num}px`).run();
+    const num = parseInt(size, 10);
+
+    if (Number.isNaN(num)) {
+      setFontSize(value);
+      return;
     }
-    setFontSize(size);
-    setValue(size);
+
+    const nextSize = Math.min(Math.max(num, MIN_FONT_SIZE), MAX_FONT_SIZE);
+    const nextValue = nextSize.toString();
+
+    editor?.chain().focus().setFontSize(`${nextValue}px`).run();
+    setFontSize(nextValue);
+    setValue(nextValue);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -42,22 +50,25 @@ export const FontSizeButton = () => {
   };
 
   const increment = () => {
-    const newSize = parseInt(value) + 1;
-    if (newSize < 100) {
+    const newSize = parseInt(value, 10) + 1;
+    if (newSize <= MAX_FONT_SIZE) {
       updateFontSize(newSize.toString());
     }
   };
 
   const decrement = () => {
-    const newSize = parseInt(value) - 1;
-    if (newSize > 0) {
+    const newSize = parseInt(value, 10) - 1;
+    if (newSize >= MIN_FONT_SIZE) {
       updateFontSize(newSize.toString());
     }
   };
 
   return (
-    <Button variant={"outline"} className={"flex items-center gap-x-2 w-24"}>
-      <span className="cursor-pointer" onClick={decrement}>
+    <Button variant={"outline"} className={"flex items-center w-24"}>
+      <span
+        className="cursor-pointer w-2 flex justify-center"
+        onClick={decrement}
+      >
         <MinusIcon className="size-3" />
       </span>
       <Input
@@ -65,9 +76,12 @@ export const FontSizeButton = () => {
         onChange={handleInputChange}
         onBlur={handleInputBlur}
         onKeyDown={handleKeyDown}
-        className={"h-8 px-2 text-center"}
+        className={"h-8 flex-1 p-0 m-0 text-center"}
       />
-      <span className="cursor-pointer" onClick={increment}>
+      <span
+        className="cursor-pointer w-2 flex justify-center"
+        onClick={increment}
+      >
         <Plus className="size-3" />
       </span>
     </Button>
