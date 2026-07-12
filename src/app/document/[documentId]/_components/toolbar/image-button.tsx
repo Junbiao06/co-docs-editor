@@ -17,6 +17,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useEditorStore } from "@/stores/editor-store";
 
 export const ImageButton = () => {
@@ -53,30 +58,41 @@ export const ImageButton = () => {
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button variant={"outline"} size="icon">
-            <ImageIcon className="size-4" />
-          </Button>
-        }
-      />
-      <DropdownMenuContent
-        align="center"
-        className={"w-full flex flex-col gap-y-1"}
-      >
-        <DropdownMenuItem onClick={onUpload} className={"flex gap-x-3 p-2"}>
-          <UploadIcon className="size-4" />
-          Upload
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => setIsDialogOpen(true)}
-          className={"flex gap-x-3 p-2"}
-        >
-          <SearchIcon className="size-4" />
-          Paste image url
-        </DropdownMenuItem>
-      </DropdownMenuContent>
+    <>
+      <Tooltip>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <TooltipTrigger
+                render={
+                  <Button variant={"outline"} size="icon" aria-label="Image">
+                    <ImageIcon className="size-4" />
+                  </Button>
+                }
+              />
+            }
+          />
+          <DropdownMenuContent
+            align="center"
+            className={"w-full flex flex-col gap-y-1"}
+          >
+            <DropdownMenuItem onClick={onUpload} className={"flex gap-x-3 p-2"}>
+              <UploadIcon className="size-4" />
+              Upload
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => setIsDialogOpen(true)}
+              className={"flex gap-x-3 p-2"}
+            >
+              <SearchIcon className="size-4" />
+              Paste image url
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <TooltipContent side="bottom" sideOffset={8}>
+          Image
+        </TooltipContent>
+      </Tooltip>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent>
@@ -104,7 +120,6 @@ export const ImageButton = () => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </DropdownMenu>
+    </>
   );
 };
-

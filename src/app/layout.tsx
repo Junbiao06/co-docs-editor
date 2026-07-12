@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { Toaster } from "react-hot-toast";
 
 import { ClerkClientProvider } from "@/providers/clerk-provider";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
@@ -33,6 +34,7 @@ export default function RootLayout({
             </NuqsAdapter>
           </ThemeProvider>
         </ClerkClientProvider>
+        <Toaster position="top-center" />
       </body>
     </html>
   );

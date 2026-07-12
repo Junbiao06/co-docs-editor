@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import { Marker } from "./ruler/index";
+import { Marker } from "./marker";
 
 const markers = Array.from({ length: 83 }, (_, index) => index);
 const PAGE_WIDTH = 816;
@@ -15,6 +15,19 @@ const Ruler = () => {
   const [isDraggingRight, setIsDraggingRight] = useState(false);
 
   const rulerRef = useRef<HTMLDivElement>(null);
+
+  const isDragging = isDraggingLeft || isDraggingRight;
+  const minimumWidthGuide = isDraggingLeft
+    ? {
+        side: "left" as const,
+        position: PAGE_WIDTH - rightMargin - MIN_PAGE_WIDTH,
+      }
+    : isDraggingRight
+      ? {
+          side: "right" as const,
+          position: PAGE_WIDTH - leftMargin - MIN_PAGE_WIDTH,
+        }
+      : null;
 
   const handleLeftMouseDown = () => {
     setIsDraggingLeft(true);
@@ -71,10 +84,25 @@ const Ruler = () => {
       onMouseLeave={handleMouseUp}
     >
       <div className="w-full h-full relative" id="ruler-container">
+        {minimumWidthGuide ? (
+          <div
+            aria-hidden="true"
+            data-testid="minimum-width-guide-line"
+            className="absolute top-4 h-screen w-0 pointer-events-none z-[6]"
+            style={
+              minimumWidthGuide.side === "left"
+                ? { left: `${minimumWidthGuide.position}px` }
+                : { right: `${minimumWidthGuide.position}px` }
+            }
+          >
+            <div className="absolute left-0 top-0 h-full w-px -translate-x-1/2 bg-red-500" />
+          </div>
+        ) : null}
         <Marker
           position={leftMargin}
           isLeft={true}
           isDragging={isDraggingLeft}
+          showGuide={isDragging}
           onMouseDown={handleLeftMouseDown}
           onDoubleClick={handleLeftDoubleClick}
         />
@@ -82,6 +110,7 @@ const Ruler = () => {
           position={rightMargin}
           isLeft={false}
           isDragging={isDraggingRight}
+          showGuide={isDragging}
           onMouseDown={handleRightMouseDown}
           onDoubleClick={handleRightDoubleClick}
         />
@@ -118,4 +147,3 @@ const Ruler = () => {
 };
 
 export default Ruler;
-

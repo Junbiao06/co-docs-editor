@@ -14,7 +14,7 @@ export const ClerkAuthControlsFallback = () => {
 
 export const ClerkAuthControls = () => {
   return (
-    <div className="flex min-w-16 min-h-12 items-center justify-end ">
+    <div className="flex min-w-16 min-h-12 items-center justify-end">
       <Unauthenticated>
         <SignInButton>
           <Button

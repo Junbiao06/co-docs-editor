@@ -1,9 +1,9 @@
 import { auth } from "@clerk/nextjs/server";
 
-import Editor from "./components/editor";
-import Navbar from "./components/navbar";
-import Ruler from "./components/ruler";
-import Toolbar from "./components/toolbar";
+import Editor from "./_components/editor/editor";
+import Navbar from "./_components/navbar/navbar";
+import Ruler from "./_components/ruler/ruler";
+import Toolbar from "./_components/toolbar/toolbar";
 
 const DocumentIdPage = async () => {
   await auth.protect();

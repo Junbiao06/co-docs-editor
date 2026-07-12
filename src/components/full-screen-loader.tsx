@@ -22,7 +22,7 @@ export function FullScreenLoader({
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed inset-0 flex min-h-dvh items-center justify-center bg-background/45 backdrop-blur-[2px]",
+        "fixed inset-0 flex min-h-dvh items-center justify-center bg-black/25 backdrop-blur-[2px] dark:bg-black/45",
         className,
       )}
       {...props}

@@ -18,7 +18,7 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
   return (
     <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
       <AuthLoading>
-        <FullScreenLoader label="Auth loading..." className="z-50" />
+        <FullScreenLoader label="Loading session..." className="z-50" />
       </AuthLoading>
       {children}
     </ConvexProviderWithClerk>

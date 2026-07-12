@@ -16,7 +16,7 @@ import {
   TextColorButton,
   ToolbarButton,
   useToolbarSections,
-} from "./toolbar/index";
+} from "./index";
 
 const Toolbar = () => {
   const sections = useToolbarSections();
@@ -54,4 +54,3 @@ const Toolbar = () => {
 };
 
 export default Toolbar;
-
