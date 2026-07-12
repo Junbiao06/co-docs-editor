@@ -8,6 +8,7 @@ import { api } from "../../../convex/_generated/api";
 import Navbar from "./_components/navbar/navbar";
 import TemplatesGallery from "./_components/templates-gallery/templates-gallery";
 import DocumentsTable from "./_components/documents-table/documents-table";
+import { useSearchParam } from "@/hooks/use-search-param";
 
 export default function Home() {
   return (
@@ -15,23 +16,22 @@ export default function Home() {
       <Navbar />
       <TemplatesGallery />
       <Authenticated>
-        <DocumentsList />
+        <AuthenticatedDocumentsTable />
       </Authenticated>
       <ModeToggle />
     </div>
   );
 }
 
-function DocumentsList() {
+function AuthenticatedDocumentsTable() {
+  const [search] = useSearchParam("search");
   const { results, status, loadMore } = usePaginatedQuery(
     api.documents.get,
-    {},
+    { search },
     { initialNumItems: 5 },
   );
 
   return (
-    <>
-      <DocumentsTable documents={results} status={status} loadMore={loadMore} />
-    </>
+    <DocumentsTable documents={results} status={status} loadMore={loadMore} />
   );
 }

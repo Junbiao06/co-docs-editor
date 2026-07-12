@@ -3,7 +3,6 @@ import { PaginationStatus } from "convex/react";
 import {
   Table,
   TableBody,
-  TableCell,
   TableHead,
   TableHeader,
   TableRow,
@@ -23,6 +22,12 @@ const documentsTable = ({
   status,
   loadMore,
 }: DocumentsTableProps) => {
+  const handleDocumentDeleted = () => {
+    if (status === "CanLoadMore") {
+      loadMore(1);
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-16 py-6 flex flex-col gap-5">
       {documents === undefined ? (
@@ -38,20 +43,15 @@ const documentsTable = ({
             </TableRow>
           </TableHeader>
           {documents.length === 0 ? (
-            <TableBody>
-              <TableRow className="hover:bg-transparent">
-                <TableCell
-                  colSpan={4}
-                  className="h-24 text-center text-muted-foreground text-md"
-                >
-                  No documents found
-                </TableCell>
-              </TableRow>
-            </TableBody>
+            <TableBody />
           ) : (
             <TableBody>
               {documents.map((document) => (
-                <DocumentRow key={document._id} document={document} />
+                <DocumentRow
+                  key={document._id}
+                  document={document}
+                  onDeleted={handleDocumentDeleted}
+                />
               ))}
             </TableBody>
           )}

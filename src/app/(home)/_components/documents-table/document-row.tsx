@@ -10,9 +10,10 @@ import DocumentMenu from "./document-menu";
 
 interface DocumentRowProps {
   document: Doc<"documents">;
+  onDeleted?: () => void;
 }
 
-const DocumentRow = ({ document }: DocumentRowProps) => {
+const DocumentRow = ({ document, onDeleted }: DocumentRowProps) => {
   const [isMenuHovered, setIsMenuHovered] = useState(false);
 
   return (
@@ -41,6 +42,7 @@ const DocumentRow = ({ document }: DocumentRowProps) => {
           title={document.title}
           onHoverChange={setIsMenuHovered}
           onNewTab={() => window.open(`/document/${document._id}`, "_blank")}
+          onDeleted={onDeleted}
         />
       </TableCell>
     </TableRow>

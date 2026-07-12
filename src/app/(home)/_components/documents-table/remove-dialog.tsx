@@ -22,6 +22,7 @@ interface RemoveDialogProps {
   children?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onDeleted?: () => void;
 }
 
 export function RemoveDialog({
@@ -29,6 +30,7 @@ export function RemoveDialog({
   children,
   open,
   onOpenChange,
+  onDeleted,
 }: RemoveDialogProps) {
   const remove = useMutation(api.documents.removeByDocumentId);
   const [isRemoving, setIsRemoving] = useState(false);
@@ -38,6 +40,7 @@ export function RemoveDialog({
 
     try {
       await remove({ documentId });
+      onDeleted?.();
       toast.success("Document deleted");
       onOpenChange?.(false);
     } catch {

@@ -106,7 +106,7 @@ export function RenameDialog({
             <Button
               type="submit"
               disabled={isRenaming}
-              className="cursor-pointer disabled:!pointer-events-auto disabled:!cursor-not-allowed"
+              className="cursor-pointer disabled:pointer-events-auto！ disabled:cursor-not-allowed！"
             >
               Save
             </Button>

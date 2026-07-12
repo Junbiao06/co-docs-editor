@@ -23,6 +23,7 @@ interface DocumentMenuProps {
   title: string;
   onHoverChange?: (isHovered: boolean) => void;
   onNewTab: (id: Id<"documents">) => void;
+  onDeleted?: () => void;
 }
 
 const DocumentMenu = ({
@@ -30,6 +31,7 @@ const DocumentMenu = ({
   title,
   onHoverChange,
   onNewTab,
+  onDeleted,
 }: DocumentMenuProps) => {
   const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false);
   const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
@@ -98,6 +100,7 @@ const DocumentMenu = ({
         documentId={documentId}
         open={isRemoveDialogOpen}
         onOpenChange={setIsRemoveDialogOpen}
+        onDeleted={onDeleted}
       />
     </div>
   );

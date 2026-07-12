@@ -1,4 +1,6 @@
-import { SignInButton, UserButton } from "@clerk/nextjs";
+"use client";
+
+import { SignInButton, UserButton, OrganizationSwitcher } from "@clerk/nextjs";
 import { Authenticated, Unauthenticated } from "convex/react";
 import { User } from "lucide-react";
 
@@ -27,16 +29,24 @@ export const ClerkAuthControls = () => {
         </SignInButton>
       </Unauthenticated>
       <Authenticated>
-        <UserButton
-          appearance={{
-            elements: {
-              userButtonAvatarBox: {
-                height: "2.5rem",
-                width: "2.5rem",
+        <div className="flex items-center gap-2">
+          <OrganizationSwitcher
+            afterCreateOrganizationUrl="/"
+            afterLeaveOrganizationUrl="/"
+            afterSelectOrganizationUrl="/"
+            afterSelectPersonalUrl="/"
+          />
+          <UserButton
+            appearance={{
+              elements: {
+                userButtonAvatarBox: {
+                  height: "2.5rem",
+                  width: "2.5rem",
+                },
               },
-            },
-          }}
-        />
+            }}
+          />
+        </div>
       </Authenticated>
     </div>
   );
