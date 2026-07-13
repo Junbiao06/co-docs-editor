@@ -7,6 +7,9 @@ import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { variables as font_variables } from "@/lib/font";
 import { ThemeProvider } from "@/providers/theme-provider";
 
+import "@liveblocks/react-ui/styles.css";
+import "@liveblocks/react-tiptap/styles.css";
+
 import "./globals.css";
 
 export const metadata: Metadata = {

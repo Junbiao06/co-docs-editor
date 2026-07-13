@@ -4,6 +4,7 @@ import Editor from "./_components/editor/editor";
 import Navbar from "./_components/navbar/navbar";
 import Ruler from "./_components/ruler/ruler";
 import Toolbar from "./_components/toolbar/toolbar";
+import { Room } from "./_components/editor/room";
 
 const DocumentIdPage = async () => {
   await auth.protect();
@@ -15,8 +16,10 @@ const DocumentIdPage = async () => {
         <Toolbar />
       </div>
       <div className="mt-36 print:mt-0">
-        <Ruler />
-        <Editor />
+        <Room>
+          <Ruler />
+          <Editor />
+        </Room>
       </div>
     </div>
   );
