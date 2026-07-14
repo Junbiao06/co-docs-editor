@@ -26,7 +26,7 @@ export function Document({ preloadedDocument }: DocumentProps) {
         </div>
         <div className="mt-36 print:mt-0">
           <Ruler />
-          <Editor />
+          <Editor initialContent={document.initialContent} />
         </div>
       </div>
     </Room>

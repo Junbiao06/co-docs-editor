@@ -23,13 +23,26 @@ import {
 import { Threads } from "./threads";
 
 import { useEditorStore } from "@/stores/editor-store";
-import { useStorage } from "@liveblocks/react";
+import {
+  DOCUMENT_LAYOUT,
+  getDocumentEditorStyle,
+} from "@/constants/document-layout";
+import { ClientSideSuspense, useStorage } from "@liveblocks/react";
 
-const Editor = () => {
+interface EditorProps {
+  initialContent?: string;
+}
+
+const Editor = ({ initialContent }: EditorProps) => {
   const { setEditor } = useEditorStore();
-  const liveblocks = useLiveblocksExtension();
-  const leftMargin = (useStorage((root) => root.leftMargin) ?? 56) as number;
-  const rightMargin = (useStorage((root) => root.rightMargin) ?? 56) as number;
+  const liveblocks = useLiveblocksExtension({
+    initialContent,
+    offlineSupport_experimental: true,
+  });
+  const leftMargin = (useStorage((root) => root.leftMargin) ??
+    DOCUMENT_LAYOUT.defaultMargin) as number;
+  const rightMargin = (useStorage((root) => root.rightMargin) ??
+    DOCUMENT_LAYOUT.defaultMargin) as number;
 
   const editor = useEditor({
     onCreate({ editor }) {
@@ -58,9 +71,9 @@ const Editor = () => {
     },
     editorProps: {
       attributes: {
-        style: `padding-left: ${leftMargin ?? 56}px; padding-right: ${rightMargin ?? 56}px;`,
+        style: getDocumentEditorStyle(leftMargin, rightMargin),
         class:
-          "focus:outline-none print:border-0 bg-paper border border-paper-border flex flex-col min-h-[1054px] w-[816px] pt-10 pr-14 pb-10 cursor-text",
+          "focus:outline-none print:border-0 bg-paper border border-paper-border flex flex-col pt-10 pb-10 cursor-text",
       },
     },
     extensions: [
@@ -169,33 +182,22 @@ const Editor = () => {
       FontSize,
       LineHeight,
     ],
-    content: `
-    <p>Hello, World!</p>
-    <table>
-          <tbody>
-            <tr>
-              <th>Name</th>
-              <th colspan="3">Description</th>
-            </tr>
-            <tr>
-              <td>Cyndi Lauper</td>
-              <td>Singer</td>
-              <td>Songwriter</td>
-              <td>Actress</td>
-            </tr>
-          </tbody>
-        </table>
-        <img src="https://placehold.co/600x400" />
-        <img src="https://placehold.co/800x400" />
-        `,
     immediatelyRender: false,
   });
 
   return (
     <div className="h-full w-full overflow-x-auto bg-background px-4 print:p-0 print:bg-white print:overflow-visible">
-      <div className="min-w-max flex justify-center w-[816px] min-h-[1054px] py-4 print:py-0 mx-auto print:w-full print:min-w-0">
+      <div
+        style={{
+          width: DOCUMENT_LAYOUT.pageWidth,
+          minHeight: DOCUMENT_LAYOUT.pageMinHeight,
+        }}
+        className="min-w-max flex justify-center py-4 print:py-0 mx-auto print:w-full print:min-w-0"
+      >
         <EditorContent editor={editor} />
-        <Threads editor={editor} />
+        <ClientSideSuspense fallback={null}>
+          <Threads editor={editor} />
+        </ClientSideSuspense>
         <FloatingToolbar editor={editor} />
       </div>
     </div>

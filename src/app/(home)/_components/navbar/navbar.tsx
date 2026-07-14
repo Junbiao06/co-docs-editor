@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Logo } from "@/components/logo";
+import { ModeToggle } from "@/components/mode-toggle";
 
 import {
   ClerkAuthControls,
@@ -21,9 +22,12 @@ const Navbar = () => {
         <Suspense fallback={<div className="h-12 flex-1" />}>
           <SearchInput />
         </Suspense>
-        <Suspense fallback={<ClerkAuthControlsFallback />}>
-          <ClerkAuthControls />
-        </Suspense>
+        <div className="flex items-center gap-2">
+          <ModeToggle />
+          <Suspense fallback={<ClerkAuthControlsFallback />}>
+            <ClerkAuthControls />
+          </Suspense>
+        </div>
       </nav>
     </div>
   );

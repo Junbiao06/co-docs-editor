@@ -2,7 +2,6 @@ import {
   BoldIcon,
   ItalicIcon,
   type LucideIcon,
-  MessageSquarePlusIcon,
   PrinterIcon,
   Redo2Icon,
   RemoveFormattingIcon,
@@ -26,6 +25,7 @@ export interface ToolbarButtonProps {
   isActive?: boolean;
   icon: LucideIcon;
   className?: string;
+  disabled?: boolean;
 }
 
 export type SectionProps = ToolbarButtonProps;
@@ -36,6 +36,7 @@ export const ToolbarButton = ({
   isActive,
   icon: Icon,
   className,
+  disabled,
 }: ToolbarButtonProps) => {
   return (
     <Tooltip>
@@ -46,6 +47,7 @@ export const ToolbarButton = ({
             size="icon"
             aria-label={label}
             onClick={onClick}
+            disabled={disabled}
             className={cn(
               "h-8 min-w-7 flex items-center justify-center rounded-lg cursor-pointer",
               isActive &&
@@ -95,7 +97,7 @@ export const useToolbarSections = (): SectionProps[][] => {
         //     current === "false" ? "true" : "false",
         //   );
         // },
-        className: "disabled cursor-not-allowed",
+        disabled: true,
       },
     ],
     [

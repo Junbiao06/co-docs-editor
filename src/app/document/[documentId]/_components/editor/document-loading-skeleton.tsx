@@ -60,9 +60,19 @@ export function DocumentLoadingSkeleton() {
         </div>
       </div>
 
-      <div className="mx-auto mt-36 w-[816px]">
+      <div
+        style={{ width: DOCUMENT_LAYOUT.pageWidth }}
+        className="mx-auto mt-36"
+      >
         <div className="h-6 w-full animate-pulse border-b border-paper-border bg-muted/40 motion-reduce:animate-none" />
-        <div className="min-h-[1054px] w-[816px] border border-paper-border bg-paper px-14 py-10">
+        <div
+          style={{
+            width: DOCUMENT_LAYOUT.pageWidth,
+            minHeight: DOCUMENT_LAYOUT.pageMinHeight,
+            paddingInline: DOCUMENT_LAYOUT.defaultMargin,
+          }}
+          className="border border-paper-border bg-paper py-10"
+        >
           <div className="space-y-5">
             {DOCUMENT_LINES.map((size, index) => (
               <div
@@ -76,3 +86,4 @@ export function DocumentLoadingSkeleton() {
     </div>
   );
 }
+import { DOCUMENT_LAYOUT } from "@/constants/document-layout";

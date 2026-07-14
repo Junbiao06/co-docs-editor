@@ -11,6 +11,7 @@ import { useParams } from "next/navigation";
 import { getDocuments, getUsers } from "./actions";
 import type { Id } from "../../../../../../convex/_generated/dataModel";
 import { DocumentLoadingSkeleton } from "./document-loading-skeleton";
+import { DOCUMENT_LAYOUT } from "@/constants/document-layout";
 
 export function Room({ children }: { children: ReactNode }) {
   const params = useParams();
@@ -45,7 +46,10 @@ export function Room({ children }: { children: ReactNode }) {
     >
       <RoomProvider
         id={params.documentId as string}
-        initialStorage={{ leftMargin: 56, rightMargin: 56 }}
+        initialStorage={{
+          leftMargin: DOCUMENT_LAYOUT.defaultMargin,
+          rightMargin: DOCUMENT_LAYOUT.defaultMargin,
+        }}
       >
         <ClientSideSuspense fallback={<DocumentLoadingSkeleton />}>
           {children}

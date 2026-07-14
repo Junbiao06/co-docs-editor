@@ -51,6 +51,7 @@ const Navbar = ({ data }: NavbarProps) => {
               onRename={() => setIsRenameDialogOpen(true)}
             />
             <NavMenubar
+              title={data.title}
               onRename={() => setIsRenameDialogOpen(true)}
               onRemove={() => setIsRemoveDialogOpen(true)}
             />

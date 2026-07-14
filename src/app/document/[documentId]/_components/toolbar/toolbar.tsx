@@ -2,6 +2,7 @@
 
 import { ModeToggle } from "@/components/mode-toggle";
 import { Separator } from "@/components/ui/separator";
+import { KeyboardShortcutsButton } from "./keyboard-shortcuts-button";
 
 import {
   AlignButton,
@@ -22,8 +23,9 @@ const Toolbar = () => {
   const sections = useToolbarSections();
 
   return (
-    <div className="flex w-9/10 mx-auto h-15 min-h-10 gap-x-2 items-center rounded-full border border-paper-border bg-toolbar-background p-4 shadow-xl shadow-black/10 dark:shadow-black/35 backdrop-blur-xl backdrop-saturate-150 print:hidden overflow-x-auto overflow-y-clip">
+    <div className="flex w-9/10 mx-auto h-15 min-h-10 gap-x-2 items-center rounded-full border border-paper-border bg-toolbar-background p-4 shadow-xl shadow-black/10 dark:shadow-black/35 backdrop-blur-xl backdrop-saturate-150 print:hidden overflow-x-auto overflow-y-clip [&_button:not(:disabled)]:cursor-pointer">
       <ModeToggle />
+      <KeyboardShortcutsButton />
       <Separator orientation="vertical" className="h-15 bg-border mx-2" />
       {sections[0].map((item) => (
         <ToolbarButton key={item.label} {...item} />

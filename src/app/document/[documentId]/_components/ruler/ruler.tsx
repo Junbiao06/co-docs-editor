@@ -4,17 +4,18 @@ import { useRef, useState } from "react";
 
 import { Marker } from "./marker";
 import { useStorage, useMutation } from "@liveblocks/react";
+import { DOCUMENT_LAYOUT } from "@/constants/document-layout";
 
 const markers = Array.from({ length: 83 }, (_, index) => index);
-const PAGE_WIDTH = 816;
-const MIN_PAGE_WIDTH = 400;
 
 const Ruler = () => {
-  const leftMargin = (useStorage((root) => root.leftMargin) ?? 56) as number;
+  const leftMargin = (useStorage((root) => root.leftMargin) ??
+    DOCUMENT_LAYOUT.defaultMargin) as number;
   const setLeftMargin = useMutation(({ storage }, position: number) => {
     storage.set("leftMargin", position);
   }, []);
-  const rightMargin = (useStorage((root) => root.rightMargin) ?? 56) as number;
+  const rightMargin = (useStorage((root) => root.rightMargin) ??
+    DOCUMENT_LAYOUT.defaultMargin) as number;
   const setRightMargin = useMutation(({ storage }, position: number) => {
     storage.set("rightMargin", position);
   }, []);
@@ -27,12 +28,18 @@ const Ruler = () => {
   const minimumWidthGuide = isDraggingLeft
     ? {
         side: "left" as const,
-        position: PAGE_WIDTH - rightMargin - MIN_PAGE_WIDTH,
+        position:
+          DOCUMENT_LAYOUT.pageWidth -
+          rightMargin -
+          DOCUMENT_LAYOUT.minContentWidth,
       }
     : isDraggingRight
       ? {
           side: "right" as const,
-          position: PAGE_WIDTH - leftMargin - MIN_PAGE_WIDTH,
+        position:
+          DOCUMENT_LAYOUT.pageWidth -
+          leftMargin -
+          DOCUMENT_LAYOUT.minContentWidth,
         }
       : null;
 
@@ -51,16 +58,24 @@ const Ruler = () => {
       if (container) {
         const rect = container.getBoundingClientRect();
         const offsetX = e.clientX - rect.left;
-        const rawPosition = Math.max(0, Math.min(offsetX, PAGE_WIDTH));
-        // TODO:Make it collaborative
+        const rawPosition = Math.max(
+          0,
+          Math.min(offsetX, DOCUMENT_LAYOUT.pageWidth),
+        );
         if (isDraggingLeft) {
-          const maxLeftPosition = PAGE_WIDTH - rightMargin - MIN_PAGE_WIDTH;
+          const maxLeftPosition =
+            DOCUMENT_LAYOUT.pageWidth -
+            rightMargin -
+            DOCUMENT_LAYOUT.minContentWidth;
           const newLeftMargin = Math.min(rawPosition, maxLeftPosition);
           setLeftMargin(newLeftMargin);
         } else if (isDraggingRight) {
-          const maxRightPosition = PAGE_WIDTH - leftMargin - MIN_PAGE_WIDTH;
+          const maxRightPosition =
+            DOCUMENT_LAYOUT.pageWidth -
+            leftMargin -
+            DOCUMENT_LAYOUT.minContentWidth;
           const newRightMargin = Math.min(
-            PAGE_WIDTH - rawPosition,
+            DOCUMENT_LAYOUT.pageWidth - rawPosition,
             maxRightPosition,
           );
           setRightMargin(newRightMargin);
@@ -75,16 +90,17 @@ const Ruler = () => {
   };
 
   const handleLeftDoubleClick = () => {
-    setLeftMargin(56);
+    setLeftMargin(DOCUMENT_LAYOUT.defaultMargin);
   };
 
   const handleRightDoubleClick = () => {
-    setRightMargin(56);
+    setRightMargin(DOCUMENT_LAYOUT.defaultMargin);
   };
 
   return (
     <div
-      className="w-[816px] mx-auto h-6 border-b border-gray-300 flex items-end relative select-none print:hidden"
+      style={{ width: DOCUMENT_LAYOUT.pageWidth }}
+      className="mx-auto h-6 border-b border-gray-300 flex items-end relative select-none print:hidden"
       ref={rulerRef}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
@@ -122,9 +138,12 @@ const Ruler = () => {
           onDoubleClick={handleRightDoubleClick}
         />
         <div className="absolute inset-x-0 bottom-0 h-full">
-          <div className="relative h-full w-[816px]">
+          <div
+            style={{ width: DOCUMENT_LAYOUT.pageWidth }}
+            className="relative h-full"
+          >
             {markers.map((i) => {
-              const position = (i * PAGE_WIDTH) / 82;
+              const position = (i * DOCUMENT_LAYOUT.pageWidth) / 82;
               return (
                 <div
                   key={i}

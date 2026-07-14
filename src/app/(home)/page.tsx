@@ -2,8 +2,6 @@
 
 import { Authenticated, usePaginatedQuery } from "convex/react";
 
-import { ModeToggle } from "@/components/mode-toggle";
-
 import { api } from "../../../convex/_generated/api";
 import Navbar from "./_components/navbar/navbar";
 import TemplatesGallery from "./_components/templates-gallery/templates-gallery";
@@ -18,7 +16,6 @@ export default function Home() {
       <Authenticated>
         <AuthenticatedDocumentsTable />
       </Authenticated>
-      <ModeToggle />
     </div>
   );
 }

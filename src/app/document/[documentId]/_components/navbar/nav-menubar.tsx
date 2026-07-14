@@ -43,11 +43,12 @@ import {
 import { useEditorStore } from "@/stores/editor-store";
 
 interface NavMenubarProps {
+  title: string;
   onRename: () => void;
   onRemove: () => void;
 }
 
-const NavMenubar = ({ onRename, onRemove }: NavMenubarProps) => {
+const NavMenubar = ({ title, onRename, onRemove }: NavMenubarProps) => {
   const router = useRouter();
   const { editor } = useEditorStore();
   const [menuValue, setMenuValue] = useState("");
@@ -94,8 +95,7 @@ const NavMenubar = ({ onRename, onRemove }: NavMenubarProps) => {
       type: "application/json",
     });
 
-    // TODO: Use Document Name
-    onDownload(blob, "document.json");
+    onDownload(blob, `${title}.json`);
   };
 
   const onSaveHTML = () => {
@@ -106,8 +106,7 @@ const NavMenubar = ({ onRename, onRemove }: NavMenubarProps) => {
       type: "text/html",
     });
 
-    // TODO: Use Document Name
-    onDownload(blob, "document.html");
+    onDownload(blob, `${title}.html`);
   };
 
   const onSaveText = () => {
@@ -118,8 +117,7 @@ const NavMenubar = ({ onRename, onRemove }: NavMenubarProps) => {
       type: "text/plain",
     });
 
-    // TODO: Use Document Name
-    onDownload(blob, "document.txt");
+    onDownload(blob, `${title}.txt`);
   };
 
   const onSavePDF = () => {
