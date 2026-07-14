@@ -119,13 +119,13 @@ export const useToolbarSections = (): SectionProps[][] => {
       },
     ],
     [
-      {
-        // TODO: Implement comment functionality
-        label: "Comment",
-        icon: MessageSquarePlusIcon,
-        onClick: () => console.log("TODO:COMMENT"),
-        isActive: false,
-      },
+      // {
+      //   // TODO: Implement comment functionality
+      //   label: "Comment",
+      //   icon: MessageSquarePlusIcon,
+      //   onClick: () => console.log("TODO:COMMENT"),
+      //   isActive: false,
+      // },
       {
         label: "Remove Formatting",
         icon: RemoveFormattingIcon,

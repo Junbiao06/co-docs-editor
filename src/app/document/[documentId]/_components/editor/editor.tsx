@@ -23,10 +23,13 @@ import {
 import { Threads } from "./threads";
 
 import { useEditorStore } from "@/stores/editor-store";
+import { useStorage } from "@liveblocks/react";
 
 const Editor = () => {
   const { setEditor } = useEditorStore();
   const liveblocks = useLiveblocksExtension();
+  const leftMargin = (useStorage((root) => root.leftMargin) ?? 56) as number;
+  const rightMargin = (useStorage((root) => root.rightMargin) ?? 56) as number;
 
   const editor = useEditor({
     onCreate({ editor }) {
@@ -55,7 +58,7 @@ const Editor = () => {
     },
     editorProps: {
       attributes: {
-        style: `padding-left: 56px; padding-right: 56px;`,
+        style: `padding-left: ${leftMargin ?? 56}px; padding-right: ${rightMargin ?? 56}px;`,
         class:
           "focus:outline-none print:border-0 bg-paper border border-paper-border flex flex-col min-h-[1054px] w-[816px] pt-10 pr-14 pb-10 cursor-text",
       },

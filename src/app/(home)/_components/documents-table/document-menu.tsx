@@ -13,8 +13,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { RemoveDialog } from "@/app/(home)/_components/documents-table/remove-dialog";
-import { RenameDialog } from "@/app/(home)/_components/documents-table/rename-dialog";
+import { RemoveDialog } from "@/components/documents/remove-dialog";
+import { RenameDialog } from "@/components/documents/rename-dialog";
 
 import { Id } from "../../../../../convex/_generated/dataModel";
 

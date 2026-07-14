@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
-import { api } from "../../../../../convex/_generated/api";
-import { Id } from "../../../../../convex/_generated/dataModel";
+import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
 
 interface RenameDialogProps {
   documentId: Id<"documents">;
@@ -106,7 +106,7 @@ export function RenameDialog({
             <Button
               type="submit"
               disabled={isRenaming}
-              className="cursor-pointer disabled:pointer-events-auto！ disabled:cursor-not-allowed！"
+              className="cursor-pointer disabled:pointer-events-auto！ disabled:cursor-not-allowed"
             >
               Save
             </Button>

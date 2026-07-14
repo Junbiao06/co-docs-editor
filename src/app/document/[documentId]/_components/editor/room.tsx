@@ -8,16 +8,46 @@ import {
 } from "@liveblocks/react/suspense";
 import { useParams } from "next/navigation";
 
+import { getDocuments, getUsers } from "./actions";
+import type { Id } from "../../../../../../convex/_generated/dataModel";
+import { DocumentLoadingSkeleton } from "./document-loading-skeleton";
+
 export function Room({ children }: { children: ReactNode }) {
   const params = useParams();
+
   return (
     <LiveblocksProvider
-      publicApiKey={
-        "pk_dev_XnUnjjo9lvpXOBu3uorQ3MM2I7-kIEwTmU9FYPlC7TfLkTUmIgExgv9awu7FNUIe"
-      }
+      throttle={16}
+      authEndpoint={"/api/liveblocks-auth"}
+      resolveUsers={async ({ userIds }) => {
+        const users = await getUsers();
+
+        return userIds.map((userId) =>
+          users.find((user) => user.id === userId),
+        );
+      }}
+      resolveMentionSuggestions={async ({ text }) => {
+        const users = await getUsers();
+        const query = text.toLowerCase();
+
+        return users
+          .filter((user) => user.name.toLowerCase().includes(query))
+          .map((user) => user.id);
+      }}
+      resolveRoomsInfo={async ({ roomIds }) => {
+        const documents = await getDocuments(roomIds as Id<"documents">[]);
+
+        return documents.map((document) => ({
+          title: document.title,
+          url: `/document/${document._id}`,
+        }));
+      }}
     >
-      <RoomProvider id={params.documentId as string}>
-        <ClientSideSuspense fallback={<div>Loading…</div>}>
+      <RoomProvider
+        id={params.documentId as string}
+        initialStorage={{ leftMargin: 56, rightMargin: 56 }}
+      >
+        <ClientSideSuspense fallback={<DocumentLoadingSkeleton />}>
           {children}
         </ClientSideSuspense>
       </RoomProvider>

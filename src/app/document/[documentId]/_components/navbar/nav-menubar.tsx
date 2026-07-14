@@ -6,11 +6,11 @@ import {
   Columns4Icon,
   FileJsonIcon,
   FilePenIcon,
-  FilePlusIcon,
   FileTextIcon,
   FileTypeCorner,
   GlobeIcon,
   Grid2X2Icon,
+  HouseIcon,
   ItalicIcon,
   Printer,
   Redo2Icon,
@@ -24,6 +24,7 @@ import {
   UnderlineIcon,
   Undo2Icon,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -41,9 +42,30 @@ import {
 } from "@/components/ui/menubar";
 import { useEditorStore } from "@/stores/editor-store";
 
-const NavMenubar = () => {
+interface NavMenubarProps {
+  onRename: () => void;
+  onRemove: () => void;
+}
+
+const NavMenubar = ({ onRename, onRemove }: NavMenubarProps) => {
+  const router = useRouter();
   const { editor } = useEditorStore();
   const [menuValue, setMenuValue] = useState("");
+
+  const handleBackToHome = () => {
+    setMenuValue("");
+    router.push("/");
+  };
+
+  const handleRename = () => {
+    setMenuValue("");
+    window.setTimeout(onRename, 0);
+  };
+
+  const handleRemove = () => {
+    setMenuValue("");
+    window.setTimeout(onRemove, 0);
+  };
 
   const insertTable = (
     rows: number,
@@ -122,6 +144,11 @@ const NavMenubar = () => {
           </Button>
         </MenubarTrigger>
         <MenubarContent>
+          <MenubarItem onClick={handleBackToHome}>
+            <HouseIcon className="size-4" />
+            <span>Back to Home</span>
+          </MenubarItem>
+          <MenubarSeparator />
           <MenubarSub>
             <MenubarSubTrigger className="flex items-center gap-2">
               <Save className="size-4" />
@@ -146,16 +173,12 @@ const NavMenubar = () => {
               </MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
-          <MenubarItem>
-            <FilePlusIcon className="size-4" />
-            <span>New Document</span>
-          </MenubarItem>
           <MenubarSeparator />
-          <MenubarItem>
+          <MenubarItem onClick={handleRename}>
             <FilePenIcon className="size-4" />
             <span>Rename</span>
           </MenubarItem>
-          <MenubarItem>
+          <MenubarItem onClick={handleRemove}>
             <Trash2Icon className="size-4" />
             <span>Remove</span>
           </MenubarItem>
@@ -292,4 +315,3 @@ const NavMenubar = () => {
 };
 
 export default NavMenubar;
-

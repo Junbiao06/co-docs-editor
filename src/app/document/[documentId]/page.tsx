@@ -1,28 +1,30 @@
 import { auth } from "@clerk/nextjs/server";
+import { preloadQuery } from "convex/nextjs";
 
-import Editor from "./_components/editor/editor";
-import Navbar from "./_components/navbar/navbar";
-import Ruler from "./_components/ruler/ruler";
-import Toolbar from "./_components/toolbar/toolbar";
-import { Room } from "./_components/editor/room";
+import { api } from "../../../../convex/_generated/api";
+import type { Id } from "../../../../convex/_generated/dataModel";
+import { Document } from "./document";
 
-const DocumentIdPage = async () => {
-  await auth.protect();
+interface DocumentIdPageProps {
+  params: Promise<{ documentId: Id<"documents"> }>;
+}
 
-  return (
-    <div className="">
-      <div className="flex flex-col fixed top-0 left-0 w-full z-10 gap-y-2">
-        <Navbar />
-        <Toolbar />
-      </div>
-      <div className="mt-36 print:mt-0">
-        <Room>
-          <Ruler />
-          <Editor />
-        </Room>
-      </div>
-    </div>
+const DocumentIdPage = async ({ params }: DocumentIdPageProps) => {
+  const { documentId } = await params;
+  const { getToken } = await auth.protect();
+  const token = (await getToken({ template: "convex" })) ?? undefined;
+
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
+
+  const preloadedDocument = await preloadQuery(
+    api.documents.getById,
+    { id: documentId },
+    { token },
   );
+
+  return <Document preloadedDocument={preloadedDocument} />;
 };
 
 export default DocumentIdPage;
